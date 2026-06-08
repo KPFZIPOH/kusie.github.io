@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Case Studies — Kusie Galactic Works</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --neon: #00ffe7;
+    --neon2: #7b61ff;
+    --gold: #c9a84c;
+    --red: #ff4455;
+    --green: #44ff99;
+    --dark: #050a14;
+    --panel: #0d1f3c;
+    --text: #c8d8f0;
+    --muted: #5a7a9a;
+    --border: rgba(0,255,231,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--dark); color: var(--text); font-family: 'Rajdhani', sans-serif; font-size: 18px; line-height: 1.75; overflow-x: hidden; }
+  #starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .star { position: absolute; border-radius: 50%; background: white; animation: twinkle linear infinite; }
+  @keyframes twinkle { 0%,100%{opacity:0.1}50%{opacity:0.7} }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px; background: rgba(5,10,20,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Orbitron', monospace; font-size: 14px; font-weight: 800; letter-spacing: 0.2em; color: var(--neon); text-decoration: none; }
+  .nav-logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 36px; }
+  nav ul a { text-decoration: none; color: var(--muted); font-family: 'Share Tech Mono', monospace; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+  nav ul a:hover, nav ul a.active { color: var(--neon); }
+  .nav-cta { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; border: 1px solid var(--neon); color: var(--neon); background: transparent; padding: 8px 20px; text-decoration: none; transition: background 0.2s, color 0.2s; }
+  .nav-cta:hover { background: var(--neon); color: var(--dark); }
+
+  .page-header {
+    position: relative; z-index: 1;
+    padding: 160px 60px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .breadcrumb { font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 20px; }
+  .breadcrumb a { color: var(--neon); text-decoration: none; }
+  .page-header h1 { font-family: 'Orbitron', monospace; font-size: clamp(1.8rem,3.5vw,3rem); font-weight: 800; color: #fff; max-width: 800px; line-height: 1.15; margin-bottom: 16px; }
+  .page-header p { color: var(--muted); max-width: 640px; }
+
+  .cases-wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 80px 60px; }
+
+  /* CASE CARD */
+  .case-card {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .case-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--neon), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .case-card:hover::after { opacity: 1; }
+
+  /* CASE HEADER */
+  .case-header {
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: start; gap: 24px;
+    padding: 32px 40px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+  }
+  .case-number {
+    font-family: 'Orbitron', monospace; font-size: 3rem; font-weight: 800;
+    color: rgba(0,255,231,0.1); line-height: 1;
+    min-width: 80px;
+  }
+  .case-meta h2 { font-family: 'Orbitron', monospace; font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 8px; line-height: 1.2; }
+  .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag {
+    font-family: 'Share Tech Mono', monospace; font-size: 10px;
+    letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px;
+    border: 1px solid; white-space: nowrap;
+  }
+  .tag-vessel { border-color: rgba(0,255,231,0.4); color: var(--neon); }
+  .tag-client { border-color: rgba(201,168,76,0.4); color: var(--gold); }
+  .tag-status { border-color: rgba(68,255,153,0.4); color: var(--green); }
+  .tag-severity { border-color: rgba(255,68,85,0.4); color: var(--red); }
+  .case-outcome {
+    text-align: right; min-width: 120px;
+  }
+  .outcome-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.2em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .outcome-val { font-family: 'Orbitron', monospace; font-size: 0.9rem; font-weight: 600; color: var(--green); }
+
+  /* CASE BODY */
+  .case-body { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .case-col { padding: 36px 40px; }
+  .case-col + .case-col { border-left: 1px solid var(--border); }
+
+  .col-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.25em; color: var(--neon); text-transform: uppercase; margin-bottom: 14px; }
+  .case-col p { margin-bottom: 14px; font-size: 0.95rem; }
+  .case-col p:last-child { margin-bottom: 0; }
+
+  /* TECHNICAL SPECS */
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .spec-item {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .spec-key { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .spec-val { font-family: 'Share Tech Mono', monospace; font-size: 13px; color: var(--text); }
+
+  /* PARTS LIST */
+  .parts-list { list-style: none; margin-top: 4px; }
+  .parts-list li {
+    font-family: 'Share Tech Mono', monospace; font-size: 12px;
+    color: var(--muted); padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .parts-list li::before { content: '▸'; color: var(--neon); font-size: 10px; flex-shrink: 0; }
+  .parts-list li:last-child { border-bottom: none; }
+
+  /* CASE FOOTER — metrics */
+  .case-footer {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid var(--border);
+  }
+  .metric {
+    padding: 20px 24px; text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .metric:last-child { border-right: none; }
+  .metric-val { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 800; color: var(--neon); display: block; }
+  .metric-key { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; margin-top: 4px; display: block; }
+
+  /* CASE SVG DIAGRAMS */
+  .case-diagram { border-top: 1px solid var(--border); padding: 0; }
+  .case-diagram svg { width: 100%; display: block; }
+
+  footer {
+    position: relative; z-index: 1; border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    margin-top: 40px;
+  }
+  .footer-logo { font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 800; color: var(--neon); letter-spacing: 0.2em; }
+  .footer-copy { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.1em; }
+  footer nav ul { list-style: none; display: flex; gap: 24px; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .page-header { padding: 120px 24px 60px; }
+    .cases-wrap { padding: 40px 24px; }
+    .case-header { grid-template-columns: 1fr; }
+    .case-number { font-size: 2rem; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-col + .case-col { border-left: none; border-top: 1px solid var(--border); }
+    .case-footer { grid-template-columns: repeat(2,1fr); }
+    .spec-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+<div id="starfield"></div>
+
+<nav>
+  <a class="nav-logo" href="index.html">KUSIE<span>•</span>GALACTIC</a>
+  <ul>
+    <li><a href="introduction.html">Services</a></li>
+    <li><a href="cases.html" class="active">Case Studies</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="contact.html">Hail Us</a>
+</nav>
+
+<div class="page-header">
+  <p class="breadcrumb"><a href="index.html">Home</a> // Case Studies</p>
+  <h1>Field-Verified Engineering Solutions</h1>
+  <p>The following records represent a selection of significant service engagements — published with client permission and all sensitive tactical data redacted. These are the cases that defined our reputation.</p>
+</div>
+
+<div class="cases-wrap">
+
+  <!-- =============================================================== -->
+  <!-- CASE 1 -->
+  <!-- =============================================================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-number">01</span>
+      <div class="case-meta">
+        <h2>Emergency Warp Core Breach Containment — IKS Rotarran</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Klingon Defense Force / General Martok, Son of Urthog — Bird-of-Prey B'rel Class</p>
+        <div class="case-tags">
+          <span class="tag tag-vessel">B'rel-Class Bird-of-Prey</span>
+          <span class="tag tag-client">Klingon Defense Force</span>
+          <span class="tag tag-severity">Critical — Breach Imminent</span>
+          <span class="tag tag-status">✓ Mission Success</span>
+        </div>
+      </div>
+      <div class="case-outcome">
+        <p class="outcome-label">Resolution Time</p>
+        <p class="outcome-val">11.4 Cycles</p>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <p class="col-label">// Situation & Problem</p>
+        <p>
+          The IKS Rotarran — a B'rel-class Bird-of-Prey under the command of General Martok — arrived at our Vesuvi-7 berth under emergency tractor lock following a catastrophic disruptor exchange during the Battle of the Kalandra Sector. The vessel's port-side plasma conduit manifold had sustained a direct hit, rupturing the magnetic confinement lattice along a 4.3-metre section of the secondary warp core housing.
+        </p>
+        <p>
+          At the time of docking, the matter/antimatter reaction chamber was running at 140% rated pressure with a containment field stability reading of just 34%. Our diagnostic array confirmed an 8-minute window before a Class-5 warp core breach. The Rotarran's crew of 36 had already evacuated to emergency pods.
+        </p>
+        <p>
+          Additional complications: the Bird-of-Prey's Klingon cloaking device — a Toron-class metaphasic unit — had partially activated during the battle, creating a tachyon-phase interference pattern that scrambled our standard dilithium resonance scanners and required manual calibration of all diagnostic equipment before work could commence.
+        </p>
+
+        <p class="col-label" style="margin-top:24px;">// Technical Diagnosis</p>
+        <p>
+          Root cause analysis identified three cascading failures: a fractured magnetic confinement coil on segments J-7 through J-11 of the port manifold; a blown EPS power coupling at junction block 4-Gamma, causing unregulated energy surges into the reaction chamber; and a critically fouled dilithium crystal matrix — two of the four primary crystals had undergone partial decrystallisation under the extreme thermal loading of combat at Warp 9.6.
+        </p>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Engineering Response</p>
+        <p>
+          Our emergency response team — led by Senior Engineer Th'vel zh'Viridian, a Andorian specialist certified under the Klingon Defense Force's own propulsion maintenance standard KDF-PROP-7 — executed a controlled venting of the matter/antimatter reaction chamber through the Rotarran's ventral emergency exhaust grid, reducing chamber pressure to 12% rated and extending the safe intervention window to 4 hours.
+        </p>
+        <p>
+          The fractured confinement coils (segments J-7 through J-11) were replaced with KDF-spec magnetic confinement coil assemblies drawn from our emergency inventory of Klingon-standard parts. Coil replacement on a B'rel-class vessel requires the temporary removal of the secondary deuterium tank — a three-engineer job demanding precise torque sequencing on 47 duranium fasteners to avoid stressing the adjacent hull grid.
+        </p>
+        <p>
+          Both degraded dilithium crystals were removed and replaced with recrystallised Grade-A crystals aligned specifically to the Rotarran's disruptor-coupled power bus frequency — a critical tuning step unique to Klingon vessels, where weapons and propulsion share a unified power spine. Incorrect frequency alignment at this stage is the leading cause of post-repair warp core re-breach events in B'rel-class vessels.
+        </p>
+        <p>
+          Full containment field stability was restored to 99.7% within 11.4 cycles. The IKS Rotarran departed under her own power at Warp 7 — ready for active duty.
+        </p>
+      </div>
+    </div>
+
+    <!-- Parts list + specs -->
+    <div class="case-body" style="border-top: 1px solid var(--border);">
+      <div class="case-col">
+        <p class="col-label">// Parts Replaced / Installed</p>
+        <ul class="parts-list">
+          <li>KDF-PROP-7 Magnetic Confinement Coil Assembly × 5 (segments J-7 to J-11)</li>
+          <li>Grade-A Recrystallised Dilithium Crystal Matrix × 2</li>
+          <li>EPS Power Coupling Block, 4-Gamma spec (B'rel variant) × 1</li>
+          <li>Plasma Conduit Manifold Seal Ring, duranium-lined × 12</li>
+          <li>Secondary Deuterium Tank O-gasket set × 1 (replaced during access)</li>
+          <li>Toron-class Cloaking Emitter Buffer — recalibrated, not replaced</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Technical Specifications</p>
+        <div class="spec-grid">
+          <div class="spec-item"><p class="spec-key">Vessel Class</p><p class="spec-val">B'rel Bird-of-Prey</p></div>
+          <div class="spec-item"><p class="spec-key">Client</p><p class="spec-val">Klingon Defense Force</p></div>
+          <div class="spec-item"><p class="spec-key">Propulsion Type</p><p class="spec-val">KDF M/AM Warp Drive</p></div>
+          <div class="spec-item"><p class="spec-key">Core Pressure at Arrival</p><p class="spec-val">140% Rated</p></div>
+          <div class="spec-item"><p class="spec-key">Containment Stability</p><p class="spec-val">34% → 99.7%</p></div>
+          <div class="spec-item"><p class="spec-key">Departure Warp</p><p class="spec-val">Warp 7 Cleared</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-footer">
+      <div class="metric"><span class="metric-val">11.4</span><span class="metric-key">Cycles to Resolve</span></div>
+      <div class="metric"><span class="metric-val">6</span><span class="metric-key">Engineers Deployed</span></div>
+      <div class="metric"><span class="metric-val">34%→99.7%</span><span class="metric-key">Containment Restored</span></div>
+      <div class="metric"><span class="metric-val">Warp 7</span><span class="metric-key">Departure Capability</span></div>
+    </div>
+  </div>
+
+  <!-- =============================================================== -->
+  <!-- CASE 2 -->
+  <!-- =============================================================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-number">02</span>
+      <div class="case-meta">
+        <h2>Hyperdrive Motivator Failure & Structural Refit — Ebon Talon (Modified YT-2400)</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Client: Captain Serev Talos of Romulan-Outer Rim extraction — Corellian Engineering Corp. YT-2400</p>
+        <div class="case-tags">
+          <span class="tag tag-vessel">YT-2400 Light Freighter</span>
+          <span class="tag tag-client">Independent — Outer Rim</span>
+          <span class="tag tag-severity">High — Non-Operational FTL</span>
+          <span class="tag tag-status">✓ Full Refit Completed</span>
+        </div>
+      </div>
+      <div class="case-outcome">
+        <p class="outcome-label">Service Duration</p>
+        <p class="outcome-val">28 Cycles</p>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <p class="col-label">// Situation & Problem</p>
+        <p>
+          The Ebon Talon — a heavily modified Corellian Engineering Corporation YT-2400 light freighter — was delivered to our berth by emergency tow following a hyperdrive failure in the Vesuvi Drift. The vessel's owner, Captain Serev Talos — a Romulan national operating under an Outer Rim merchant registry — reported that the primary Class 2.0 hyperdrive motivator had failed catastrophically mid-jump, dropping the vessel out of hyperspace inside a gravity shadow with structural stress readings well above the YT-2400's rated tolerance.
+        </p>
+        <p>
+          Our initial scan revealed not only the destroyed motivator but extensive microfracture propagation across the vessel's port dorsal hull plating — a known consequence of hyperdrive emergency reversion events — as well as a compromised deflector dish coupling, and three blaster cannon turrets whose fire-control computers had sustained electrical damage from the hyperspace reversion surge.
+        </p>
+        <p>
+          Most significantly, the Ebon Talon was running a non-standard Sienar Fleet Systems hyperdrive ring bypass — a modification that connected the Class 2.0 motivator in parallel with a salvaged backup Class 4.0 unit, a coupling configuration not supported by Corellian's original engineering spec. This illegal bypass had amplified the stress of the reversion event and was directly responsible for the severity of the hull damage.
+        </p>
+
+        <p class="col-label" style="margin-top:24px;">// Technical Diagnosis</p>
+        <p>
+          The Class 2.0 hyperdrive motivator coil assembly was completely destroyed — the primary induction windings had burned out under feedback loading from the faulty parallel configuration. The backup Class 4.0 unit had survived but was badly miscalibrated, with a 0.3% navi-computer vector drift that, if left uncorrected, would have resulted in a 4.7 light-year navigational error per 100 light-years of travel — potentially catastrophic in dense stellar regions.
+        </p>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Engineering Response</p>
+        <p>
+          Our hull team conducted a full volumetric micro-fracture scan of the Ebon Talon's outer hull using our Subspace Resonance Imaging array, mapping 47 individual fracture propagation zones across the port dorsal and lateral quadrants. All fractures were stabilised using deep-penetrating duranium bond injection — a process requiring precise control of injection pressure to avoid widening existing fractures — before affected panels were removed and replaced.
+        </p>
+        <p>
+          The destroyed Class 2.0 motivator was replaced with a rebuilt Corellian Engineering Corporation hyperdrive motivator assembly (OEM-spec) sourced from our parts inventory. Critically, we also removed the illegal Sienar bypass entirely, replacing it with a properly engineered redundant motivator coupling conforming to CEC's YT-2400 Technical Service Manual — providing the desired backup capability without the catastrophic failure risk of the original modification.
+        </p>
+        <p>
+          The surviving Class 4.0 backup unit was recalibrated to a vector drift of less than 0.004% — well within CEC's specified tolerance. The backup motivator's navi-computer interface was also upgraded to accept real-time drift correction from a new navicomputer module we installed, providing automatic course correction during any future jump.
+        </p>
+        <p>
+          The three blaster cannon fire-control computers were replaced with updated units, and the deflector dish coupling was rewelded and reinforced with a tritanium collar. Upon departure, the Ebon Talon's performance exceeded factory specification in both FTL capability and structural integrity — the owner described it as "flying better than the day it left Corellia."
+        </p>
+      </div>
+    </div>
+    <div class="case-body" style="border-top: 1px solid var(--border);">
+      <div class="case-col">
+        <p class="col-label">// Parts Replaced / Installed</p>
+        <ul class="parts-list">
+          <li>CEC YT-2400 Class 2.0 Hyperdrive Motivator Coil Assembly (OEM rebuilt) × 1</li>
+          <li>Sienar Bypass Coupling Removed — replaced with CEC-spec redundant motivator mount</li>
+          <li>Navicomputer Module (real-time drift correction) × 1</li>
+          <li>Dorsal hull plating, duranium (YT-2400 port dorsal spec) — 14 panels</li>
+          <li>Lateral hull plating — 9 panels</li>
+          <li>Deflector dish coupling, tritanium-reinforced × 1</li>
+          <li>Quad blaster cannon fire-control computer × 3</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Technical Specifications</p>
+        <div class="spec-grid">
+          <div class="spec-item"><p class="spec-key">Vessel Class</p><p class="spec-val">YT-2400 Freighter</p></div>
+          <div class="spec-item"><p class="spec-key">Hyperdrive Class</p><p class="spec-val">2.0 Primary / 4.0 Backup</p></div>
+          <div class="spec-item"><p class="spec-key">Hull Fractures Found</p><p class="spec-val">47 zones</p></div>
+          <div class="spec-item"><p class="spec-key">Vector Drift (before)</p><p class="spec-val">0.30% per 100 LY</p></div>
+          <div class="spec-item"><p class="spec-key">Vector Drift (after)</p><p class="spec-val">&lt;0.004% per 100 LY</p></div>
+          <div class="spec-item"><p class="spec-key">Hull Panels Replaced</p><p class="spec-val">23 panels</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-footer">
+      <div class="metric"><span class="metric-val">28</span><span class="metric-key">Cycles to Complete</span></div>
+      <div class="metric"><span class="metric-val">47</span><span class="metric-key">Hull Fracture Zones</span></div>
+      <div class="metric"><span class="metric-val">0.004%</span><span class="metric-key">Final Vector Drift</span></div>
+      <div class="metric"><span class="metric-val">Full</span><span class="metric-key">FTL Capability Restored</span></div>
+    </div>
+  </div>
+
+  <!-- =============================================================== -->
+  <!-- CASE 3 -->
+  <!-- =============================================================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-number">03</span>
+      <div class="case-meta">
+        <h2>Borg Transwarp Conduit Emitter Extraction & Shield Regeneration — USS Venture (Assimilation Damage)</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Client: Commander T'Pol of Vulcan — Starfleet Galaxy-class Starship (Post-Combat Recovery)</p>
+        <div class="case-tags">
+          <span class="tag tag-vessel">Galaxy-Class Starship</span>
+          <span class="tag tag-client">Vulcan / Ex-Starfleet</span>
+          <span class="tag tag-severity">Critical — Borg Contamination</span>
+          <span class="tag tag-status">✓ Decontamination Complete</span>
+        </div>
+      </div>
+      <div class="case-outcome">
+        <p class="outcome-label">Resolution Time</p>
+        <p class="outcome-val">44 Cycles</p>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <p class="col-label">// Situation & Problem</p>
+        <p>
+          This case represents one of the most technically demanding engagements in our facility's history. The USS Venture — a Starfleet Galaxy-class starship operating under the private authority of Commander T'Pol following the vessel's decommissioning — arrived at Vesuvi-7 with severe Borg assimilation damage sustained during an encounter in Grid 382 of the Delta Quadrant.
+        </p>
+        <p>
+          The Borg had successfully attached a transwarp conduit emitter array to the Venture's secondary hull — a 14-module cluster of Borg polytrinic emitters bonded directly to the vessel's tritanium frame using Borg molecular bonding agents, which operate at a molecular adhesion level far beyond standard industrial solvents. The emitter array was actively broadcasting on Borg subspace frequencies — a critical threat, as continued broadcast would allow the Collective to track and potentially retarget the vessel.
+        </p>
+        <p>
+          Additionally, the Venture's regenerative shield matrix had been overwhelmed during the engagement. The shield grid across the vessel's dorsal and forward quadrants had collapsed entirely, with 18 of 36 shield emitter nodes destroyed and the remaining 18 operating at less than 40% rated power. The vessel was effectively defenceless.
+        </p>
+        <p>
+          The deck-7 through deck-12 corridors of the secondary hull had been partially assimilated — with Borg tubules, nanoprobe-laced conduit runs, and proto-assimilation substrates embedded in bulkheads and decking. This material required contained removal.
+        </p>
+
+        <p class="col-label" style="margin-top:24px;">// Technical Diagnosis</p>
+        <p>
+          Our analysis confirmed that the Borg polytrinic emitters were bonded at a level requiring molecular-resonance dissolution — a process we developed for exactly this scenario. The Collective's molecular bonding agent operates on a quantum-adhesion principle; it cannot be mechanically severed without fragmenting the underlying hull frame, and cannot be dissolved by any standard chemical agent. Our proprietary Heliomagnetic Resonance Dissolution array disrupts the quantum bonding matrix at a precisely tuned frequency, allowing clean emitter removal without structural damage.
+        </p>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Engineering Response</p>
+        <p>
+          Phase one: active jamming of the Borg subspace broadcast. Our facility's class-9 containment field suppressed all external subspace emissions from the Venture within minutes of docking, cutting the Collective's tracking signal. A secondary tachyon-modulated countermeasure was applied to the emitter array itself to prevent any burst transmission.
+        </p>
+        <p>
+          Phase two: molecular-resonance dissolution of the transwarp conduit emitter cluster. Using our Heliomagnetic Resonance Dissolution array — calibrated specifically to the polytrinic bonding frequency of the Borg emitter modules — all 14 emitter units were safely detached and removed intact over a period of 18 cycles. Our biological hazard team, suited in full containment gear, handled all Borg materials. Every removed component was incinerated in our containment furnace at 40,000 Kelvin.
+        </p>
+        <p>
+          Phase three: Borg assimilation substrate removal from decks 7 through 12. Our team physically removed 340 square metres of Borg-contaminated bulkhead, conduit runs, and deck plating. All replaced with standard Starfleet-spec materials to maintain Federation structural integrity standards — as specified by Commander T'Pol. Nanoprobe decontamination of the entire secondary hull was carried out using a focused electromagnetic pulse array tuned to disable nanoprobe locomotion circuits, followed by full biological sweep.
+        </p>
+        <p>
+          Phase four: shield matrix restoration. All 18 destroyed shield emitter nodes were replaced with upgraded regenerative emitters — a newer specification offering 22% greater power throughput than the Galaxy-class OEM units. The 18 surviving nodes were rebuilt and recalibrated. Full shield integrity was restored to 104% of original rated capacity — exceeding pre-engagement baseline.
+        </p>
+      </div>
+    </div>
+    <div class="case-body" style="border-top: 1px solid var(--border);">
+      <div class="case-col">
+        <p class="col-label">// Parts Replaced / Installed</p>
+        <ul class="parts-list">
+          <li>Borg Polytrinic Transwarp Conduit Emitter Module (removed and destroyed) × 14</li>
+          <li>Regenerative Shield Emitter Node, upgraded spec × 18</li>
+          <li>Shield Grid Emitter Node rebuild kit × 18</li>
+          <li>Secondary hull bulkhead plating, Starfleet-spec tritanium × 340 m²</li>
+          <li>Deck plating, Starfleet-spec — decks 7–12 affected sections</li>
+          <li>EPS conduit run, decontaminated replacement — 47 linear metres</li>
+          <li>Nanoprobe EM pulse decontamination treatment — full secondary hull</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Technical Specifications</p>
+        <div class="spec-grid">
+          <div class="spec-item"><p class="spec-key">Vessel Class</p><p class="spec-val">Galaxy-Class Starship</p></div>
+          <div class="spec-item"><p class="spec-key">Threat Level</p><p class="spec-val">Class-5 Borg Contamination</p></div>
+          <div class="spec-item"><p class="spec-key">Emitters Removed</p><p class="spec-val">14 Borg modules</p></div>
+          <div class="spec-item"><p class="spec-key">Shield Nodes Replaced</p><p class="spec-val">18 of 36</p></div>
+          <div class="spec-item"><p class="spec-key">Shield Capacity (final)</p><p class="spec-val">104% of original</p></div>
+          <div class="spec-item"><p class="spec-key">Hull Area Replaced</p><p class="spec-val">340 m² bulkhead</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-footer">
+      <div class="metric"><span class="metric-val">44</span><span class="metric-key">Cycles Total</span></div>
+      <div class="metric"><span class="metric-val">14</span><span class="metric-key">Borg Emitters Removed</span></div>
+      <div class="metric"><span class="metric-val">104%</span><span class="metric-key">Shield Capacity Achieved</span></div>
+      <div class="metric"><span class="metric-val">Zero</span><span class="metric-key">Nanoprobe Traces Remaining</span></div>
+    </div>
+  </div>
+
+  <!-- =============================================================== -->
+  <!-- CASE 4 -->
+  <!-- =============================================================== -->
+  <div class="case-card">
+    <div class="case-header">
+      <span class="case-number">04</span>
+      <div class="case-meta">
+        <h2>Full Tactical Remodelling & Stealth Integration — Phantom of Mandalore</h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:6px;">Client: The Armorer, Mandalorian Covert — Kom'rk-Class Fighter/Transport (Custom Enhancement)</p>
+        <div class="case-tags">
+          <span class="tag tag-vessel">Kom'rk-Class Transport</span>
+          <span class="tag tag-client">Mandalorian Covert</span>
+          <span class="tag tag-severity">Enhancement — Full Remodel</span>
+          <span class="tag tag-status">✓ Combat-Certified Delivery</span>
+        </div>
+      </div>
+      <div class="case-outcome">
+        <p class="outcome-label">Project Duration</p>
+        <p class="outcome-val">62 Cycles</p>
+      </div>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <p class="col-label">// Project Brief</p>
+        <p>
+          Unlike our repair cases, this engagement was a client-commissioned full tactical remodelling — the most extensive single-vessel project in our facility's history, and one we accepted only after considerable vetting of the client's operational requirements and security posture.
+        </p>
+        <p>
+          The Mandalorian Covert — operating through their senior armorer, whose identity is withheld under the Intergalactic Service Oath — commissioned the full tactical remodelling of a Kom'rk-class fighter/transport, designated the Phantom of Mandalore. The Kom'rk is already a formidable platform — a 68-metre Gauntlet-configuration vessel with a pre-existing armament of four heavy laser cannon turrets and a complement capacity of up to 200 Mandalorian warriors. The client wished to transform it into an elite stealth-capable special operations platform without any reduction in combat capability.
+        </p>
+        <p>
+          The project scope encompassed: full outer hull reskinning with Mandalorian Beskar-composite stealth plating; cloaking device integration (Romulan plasma-based metaphasic unit); weapons enhancement to six heavy turbolaser double-mounts; sensor suite upgrade to military-grade long-range phased-array specification; interior reconfiguration to a special operations insertion profile; and propulsion enhancement from the stock Fang-class drive system to a high-performance tri-engine cluster with independent RCS control.
+        </p>
+
+        <p class="col-label" style="margin-top:24px;">// Engineering Challenges</p>
+        <p>
+          Integrating a Romulan metaphasic cloaking device into a Mandalorian Beskar hull presented a challenge unique in our experience. Beskar alloy — by its very nature — is extraordinarily resistant to electromagnetic penetration, which is precisely what makes it invaluable as armour. However, a cloaking device works by bending electromagnetic fields around a vessel, and a Beskar hull's natural EM resistance creates a field-boundary interference effect that causes the cloaking field to collapse at the hull surface rather than projecting outward.
+        </p>
+        <p>
+          Our engineers solved this by developing a novel Beskar-permeable cloaking field emitter network — a matrix of 140 micro-emitter nodes embedded beneath the outer Beskar skin at precisely calculated intervals, each node tuned to compensate for the alloy's EM resistance at that point. The combined field from the network creates a coherent metaphasic cloaking envelope extending 2 metres beyond the hull — sufficient for full sensor invisibility.
+        </p>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Engineering Execution</p>
+        <p>
+          <strong style="color:#fff;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:600;">Hull Reskinning.</strong> The Kom'rk's original durasteel hull plating was entirely removed. New Beskar-composite panels — forged and shaped in our Beskar forge to the precise contours of the Kom'rk frame — were fitted using Mandalorian bonding protocols provided by the Armorer herself. The final hull weight exceeded original specification by 18%, requiring full structural reinforcement of the primary load-bearing frame with titanium-carbide longerons — a modification our structural team completed concurrently with hull plating.
+        </p>
+        <p>
+          <strong style="color:#fff;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:600;">Cloaking Integration.</strong> The 140-node Beskar-permeable emitter network was embedded during hull installation, each node pre-calibrated to its position's EM resistance profile. The Romulan metaphasic cloaking unit itself was installed in a dedicated shielded compartment within the vessel's keel section. Total cloaking field coherence achieved: 97.4% — sufficient for invisibility against all known Federation, Imperial, and Outer Rim sensor types.
+        </p>
+        <p>
+          <strong style="color:#fff;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:600;">Weapons Enhancement.</strong> The four original laser cannon turrets were removed and replaced with six Mandalorian-configuration heavy turbolaser double-mounts, each independently targetable via the new fire-control system. The fire-control computer was integrated with a Mando-spec targeting visor interface, allowing the pilot to designate targets directly from helmet HUD feeds.
+        </p>
+        <p>
+          <strong style="color:#fff;font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:600;">Interior Reconfiguration.</strong> The troop complement bay was redesigned as a modular insertion operations centre: 12 deployable personnel pods (for atmospheric and vacuum insertion), a mission planning holographic suite, an armoury bay with Beskar forge station, and a medical recovery bay with Bacta tank integration.
+        </p>
+        <p>
+          The Phantom of Mandalore departed on Stardate 2871.4 — certified for deep operations across all known sectors.
+        </p>
+      </div>
+    </div>
+    <div class="case-body" style="border-top: 1px solid var(--border);">
+      <div class="case-col">
+        <p class="col-label">// Parts & Systems Installed</p>
+        <ul class="parts-list">
+          <li>Beskar-composite hull panel (custom-forged) — full vessel reskin, 68m length</li>
+          <li>Romulan metaphasic cloaking device (Tal Shiar surplus) × 1</li>
+          <li>Beskar-permeable cloaking field micro-emitter node × 140</li>
+          <li>Heavy turbolaser double-mount, Mandalorian-spec × 6</li>
+          <li>Mando-spec fire-control / HUD targeting interface × 1</li>
+          <li>High-performance tri-engine drive cluster × 1</li>
+          <li>Military-grade long-range phased-array sensor suite × 1</li>
+          <li>Titanium-carbide longeron structural reinforcement — primary frame</li>
+          <li>Modular insertion pod, vacuum-rated × 12</li>
+          <li>Holographic mission planning suite × 1</li>
+          <li>Bacta tank, military grade × 2</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <p class="col-label">// Technical Specifications</p>
+        <div class="spec-grid">
+          <div class="spec-item"><p class="spec-key">Vessel Class</p><p class="spec-val">Kom'rk Fighter/Transport</p></div>
+          <div class="spec-item"><p class="spec-key">Vessel Length</p><p class="spec-val">68 metres</p></div>
+          <div class="spec-item"><p class="spec-key">Hull Material</p><p class="spec-val">Beskar-Composite</p></div>
+          <div class="spec-item"><p class="spec-key">Cloaking Type</p><p class="spec-val">Romulan Metaphasic</p></div>
+          <div class="spec-item"><p class="spec-key">Cloak Coherence</p><p class="spec-val">97.4%</p></div>
+          <div class="spec-item"><p class="spec-key">Weapons (final)</p><p class="spec-val">6× Heavy Turbolaser</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="case-footer">
+      <div class="metric"><span class="metric-val">62</span><span class="metric-key">Cycles to Complete</span></div>
+      <div class="metric"><span class="metric-val">140</span><span class="metric-key">Cloak Emitter Nodes</span></div>
+      <div class="metric"><span class="metric-val">97.4%</span><span class="metric-key">Cloak Coherence</span></div>
+      <div class="metric"><span class="metric-val">6×</span><span class="metric-key">Turbolaser Mounts</span></div>
+    </div>
+  </div>
+
+</div><!-- /cases-wrap -->
+
+<footer>
+  <span class="footer-logo">KUSIE GALACTIC WORKS</span>
+  <nav><ul>
+    <li><a href="introduction.html" style="color:var(--muted);font-family:'Share Tech Mono',monospace;font-size:12px;text-decoration:none;">Services</a></li>
+    <li><a href="cases.html" style="color:var(--neon);font-family:'Share Tech Mono',monospace;font-size:12px;text-decoration:none;">Case Studies</a></li>
+    <li><a href="contact.html" style="color:var(--muted);font-family:'Share Tech Mono',monospace;font-size:12px;text-decoration:none;">Contact</a></li>
+  </ul></nav>
+  <span class="footer-copy">// Stardate 2841.7 — All Quadrants Reserved</span>
+</footer>
+
+<script>
+  const sf = document.getElementById('starfield');
+  for (let i = 0; i < 180; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.5 + 0.5;
+    s.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${Math.random()*6+3}s;animation-delay:${Math.random()*6}s;`;
+    sf.appendChild(s);
+  }
+</script>
+</body>
+</html>
